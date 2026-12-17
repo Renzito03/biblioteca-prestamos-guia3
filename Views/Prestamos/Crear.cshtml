@@ -1,0 +1,76 @@
+@model Prestamo
+@{
+    ViewData["Title"] = "Nuevo préstamo";
+}
+
+<h1 class="h3">Nuevo préstamo</h1>
+<p class="text-muted">Los campos con <span class="req">*</span> son obligatorios.</p>
+
+<form asp-action="Crear" method="post" id="formPrestamo" novalidate>
+    <div asp-validation-summary="ModelOnly" class="text-danger"></div>
+
+    <div class="row g-3">
+        <div class="col-12 col-md-4">
+            <label asp-for="CodigoLector" class="form-label">Código del lector <span class="req">*</span></label>
+            <input asp-for="CodigoLector" class="form-control" inputmode="numeric" maxlength="6" placeholder="123456" autofocus />
+            <div class="form-text">6 dígitos, solo números.</div>
+            <span asp-validation-for="CodigoLector" class="text-danger"></span>
+        </div>
+
+        <div class="col-12 col-md-8">
+            <label asp-for="NombreLector" class="form-label">Nombre del lector <span class="req">*</span></label>
+            <input asp-for="NombreLector" class="form-control" maxlength="60" placeholder="Ana Rojas" />
+            <span asp-validation-for="NombreLector" class="text-danger"></span>
+        </div>
+
+        <div class="col-12 col-md-4">
+            <label asp-for="TipoLector" class="form-label">Tipo de lector <span class="req">*</span></label>
+            <select asp-for="TipoLector" class="form-select">
+                <option value="">Seleccione...</option>
+                @foreach (var t in Prestamo.Tipos)
+                {
+                    <option value="@t" selected="@(Model.TipoLector == t)">@t</option>
+                }
+            </select>
+            <div class="form-text">Define el plazo: estudiante 7 días, docente 15, externo 3.</div>
+            <span asp-validation-for="TipoLector" class="text-danger"></span>
+        </div>
+
+        <div class="col-12 col-md-8">
+            <label asp-for="TituloLibro" class="form-label">Título del libro <span class="req">*</span></label>
+            <input asp-for="TituloLibro" class="form-control" maxlength="100" placeholder="Cálculo I" />
+            <span asp-validation-for="TituloLibro" class="text-danger"></span>
+        </div>
+
+        <div class="col-12 col-md-4">
+            <label asp-for="CodigoEjemplar" class="form-label">Código del ejemplar <span class="req">*</span></label>
+            <input asp-for="CodigoEjemplar" class="form-control" maxlength="8" placeholder="LIB-0042" />
+            <div class="form-text">3 letras, guion y 4 dígitos.</div>
+            <span asp-validation-for="CodigoEjemplar" class="text-danger"></span>
+        </div>
+
+        <div class="col-6 col-md-4">
+            <label asp-for="FechaPrestamo" class="form-label">Fecha de préstamo <span class="req">*</span></label>
+            <input asp-for="FechaPrestamo" type="date" class="form-control" />
+            <div class="form-text">Hoy por defecto. No puede ser futura.</div>
+            <span asp-validation-for="FechaPrestamo" class="text-danger"></span>
+        </div>
+
+        <div class="col-6 col-md-4">
+            <label asp-for="FechaDevolucion" class="form-label">Fecha de devolución <span class="req">*</span></label>
+            <input asp-for="FechaDevolucion" type="date" class="form-control" />
+            <div class="form-text" id="ayudaDevolucion">Se propone sola según el tipo de lector. Puedes cambiarla dentro del límite.</div>
+            <span asp-validation-for="FechaDevolucion" class="text-danger" id="errDevolucion"></span>
+        </div>
+    </div>
+
+    <div class="d-flex gap-2 mt-4">
+        <button type="submit" class="btn btn-primary">Guardar préstamo</button>
+        <a asp-action="Index" class="btn btn-outline-secondary">Cancelar</a>
+    </div>
+</form>
+
+@section Scripts {
+    <partial name="_ValidationScriptsPartial" />
+    <script src="~/js/prestamo.js"></script>
+}

@@ -1,0 +1,5 @@
+html { font-size: 16px; }
+body { background: #f6f7f9; }
+.req { color: #c0392b; font-weight: bold; }
+.btn { min-height: 44px; }           /* botones fáciles de tocar en celular */
+.form-control, .form-select { min-height: 44px; }
