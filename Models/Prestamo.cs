@@ -72,6 +72,8 @@ public class Prestamo : IValidatableObject
     }
 
     // ---- Cálculos para el listado ----
-    public int DiasQueFaltan => (FechaDevolucion!.Value.Date - DateTime.Today).Days;
+public int DiasQueFaltan => FechaDevolucion.HasValue
+    ? (FechaDevolucion.Value.Date - DateTime.Today).Days
+    : 0;
     public bool Vencido => DiasQueFaltan < 0;
 }
